@@ -45,7 +45,7 @@ class RegistrationTest extends TestCase
 
         $user = User::where('email', self::EMAIL)->firstOrFail();
         $this->assertAuthenticatedAs($user);
-        $this->assertTrue($user->isStudent());
+        $this->assertSame(User::ROLE_STUDENT, $user->role);
         $this->assertTrue($user->isActive());
         $this->assertFalse($user->hasVerifiedEmail());
         $this->assertTrue(Hash::check('correct-horse', $user->password));
@@ -110,7 +110,7 @@ class RegistrationTest extends TestCase
         $this->register(['role' => User::ROLE_ADMIN, 'status' => User::STATUS_INACTIVE]);
 
         $user = User::where('email', self::EMAIL)->firstOrFail();
-        $this->assertTrue($user->isStudent());
+        $this->assertSame(User::ROLE_STUDENT, $user->role);
         $this->assertTrue($user->isActive());
     }
 

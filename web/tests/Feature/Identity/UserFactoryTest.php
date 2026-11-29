@@ -17,7 +17,7 @@ class UserFactoryTest extends TestCase
     public function test_it_builds_each_factory_state(): void
     {
         $student = User::factory()->create();
-        $this->assertTrue($student->isStudent());
+        $this->assertSame(User::ROLE_STUDENT, $student->role);
         $this->assertTrue($student->isActive());
         $this->assertTrue($student->isActivated());
         $this->assertTrue($student->hasVerifiedEmail());

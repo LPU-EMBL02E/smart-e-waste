@@ -90,20 +90,4 @@ enum DeviceErrorCode: string
     {
         return $this === self::DbUnavailable || $this === self::ClockSkew;
     }
-
-    /**
-     * A failing `deposit` records the code on the session as its failure_code
-     * and moves the session to REJECTED (API_Design.md P11).
-     */
-    public function rejectsSession(): bool
-    {
-        return match ($this) {
-            self::VerificationFailed,
-            self::WeightUnstable,
-            self::NoItem,
-            self::ZeroWeight,
-            self::OverMaxWeight => true,
-            default => false,
-        };
-    }
 }
