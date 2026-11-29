@@ -28,23 +28,6 @@ enum SessionStatus: string
     case Cancelled = 'CANCELLED';
 
     /**
-     * A live session. Only these can still be advanced by a device call.
-     */
-    public function isLive(): bool
-    {
-        return $this === self::Open || $this === self::Accepted;
-    }
-
-    /**
-     * A final state. `closed_at` is set when a session reaches one
-     * (API_Design.md P11).
-     */
-    public function isFinal(): bool
-    {
-        return ! $this->isLive();
-    }
-
-    /**
      * Only OPEN sessions are expired by the timeout sweep. An ACCEPTED session
      * may already have the item in the bin, so it waits for `complete` and is
      * listed for admin review instead (System_Plan.md §5.3 rule 6).

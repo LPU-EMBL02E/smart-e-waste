@@ -152,11 +152,6 @@ class User extends Authenticatable implements MustVerifyEmail
         return $this->role === self::ROLE_ADMIN;
     }
 
-    public function isStudent(): bool
-    {
-        return $this->role === self::ROLE_STUDENT;
-    }
-
     public function isActive(): bool
     {
         return $this->status === self::STATUS_ACTIVE;

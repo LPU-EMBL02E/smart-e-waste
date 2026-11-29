@@ -119,7 +119,7 @@ class AdminUserTest extends TestCase
             ->assertSessionHas('status');
 
         $user = User::where('email', 'paolo@example.com')->firstOrFail();
-        $this->assertTrue($user->isStudent());
+        $this->assertSame(User::ROLE_STUDENT, $user->role);
         $this->assertFalse($user->isActivated());
         $this->assertTrue($user->hasVerifiedEmail());
         $this->assertNotNull($user->qrCredential);

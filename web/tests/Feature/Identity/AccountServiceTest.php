@@ -46,7 +46,7 @@ class AccountServiceTest extends TestCase
             'password' => 'correct-horse',
         ])->fresh();
 
-        $this->assertTrue($user->isStudent());
+        $this->assertSame(User::ROLE_STUDENT, $user->role);
         $this->assertTrue($user->isActive());
         $this->assertFalse($user->hasVerifiedEmail());
         $this->assertTrue(Hash::check('correct-horse', $user->password));
@@ -67,7 +67,7 @@ class AccountServiceTest extends TestCase
             'email_verified_at' => now(),
         ])->fresh();
 
-        $this->assertTrue($user->isStudent());
+        $this->assertSame(User::ROLE_STUDENT, $user->role);
         $this->assertTrue($user->isActive());
         $this->assertFalse($user->hasVerifiedEmail());
     }
@@ -333,7 +333,7 @@ class AccountServiceTest extends TestCase
         $this->assertSame([], $errors);
 
         $user = User::where('email', 'one@example.com')->firstOrFail();
-        $this->assertTrue($user->isStudent());
+        $this->assertSame(User::ROLE_STUDENT, $user->role);
         $this->assertTrue($user->isActive());
         $this->assertTrue($user->hasVerifiedEmail());
         $this->assertFalse($user->isActivated());

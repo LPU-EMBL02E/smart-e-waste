@@ -65,9 +65,4 @@ class Reward extends Model
     {
         return $query->where('is_active', true);
     }
-
-    public function isInStock(int $quantity = 1): bool
-    {
-        return $this->stock_quantity >= $quantity;
-    }
 }
